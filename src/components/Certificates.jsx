@@ -1,132 +1,80 @@
-const certificates = [
-  {
-    title: "Java Programming",
-    organization: "GeeksforGeeks",
-    year: "2025",
-    description:
-      "Java programming fundamentals and problem solving.",
-    link: null,
-  },
-
-  {
-    title: "Java for Beginners",
-    organization: "IBM",
-    year: "2025",
-    description:
-      "Foundational Java programming concepts.",
-    link: null,
-  },
-
-  {
-    title: "Android Virtual Internship",
-    organization: "AICTE & Google",
-    year: "2025",
-    description:
-      "Android development and application building.",
-    link: null,
-  },
-
-  {
-    title: "Spring Boot",
-    organization: "CodeChef",
-    year: "2025",
-    description:
-      "Spring Boot and backend application development.",
-    link: null,
-  },
-
-  {
-    title: "Git & GitHub",
-    organization: "CodeChef",
-    year: "2025",
-    description:
-      "Git version control and GitHub workflows.",
-    link: null,
-  },
-
-  {
-    title: "Oracle Cloud Infrastructure",
-    organization: "Oracle",
-    year: "2025",
-    description:
-      "Certified Foundations Associate and AI Foundations Associate.",
-    link: null,
-  },
-];
+import { badges, certificates } from "../data/portfolio";
 
 function Certificates() {
   return (
-    <section
-      className="section"
-      id="certificates"
-    >
-
-      <div className="section-heading">
-
-        <p className="eyebrow">
-          CREDENTIALS
-        </p>
-
-        <h2>
-          Recognition and certifications
-        </h2>
-
+    <section className="section" id="certificates">
+      <div className="section-heading split-heading">
+        <div>
+          <p className="eyebrow">05 / CREDENTIALS</p>
+          <h2>Certifications & badges</h2>
+        </div>
         <p>
-          Certifications and achievements from my learning journey.
+          Verified credentials in Java, Spring Boot, Android development, and
+          cloud computing.
         </p>
-
       </div>
 
       <div className="certificates-grid">
-
         {certificates.map((certificate) => (
-          <article
-            className="certificate-card"
-            key={certificate.title}
-          >
-
-            <div className="certificate-icon">
+          <article className="certificate-card" key={certificate.credentialId}>
+            <div className="certificate-icon" aria-hidden="true">
               ✓
             </div>
 
             <div className="certificate-content">
+              <div className="certificate-year">{certificate.year}</div>
 
-              <div className="certificate-year">
-                {certificate.year}
-              </div>
+              <h3>{certificate.title}</h3>
 
-              <h3>
-                {certificate.title}
-              </h3>
+              <p className="certificate-org">{certificate.organization}</p>
 
-              <p className="certificate-org">
-                {certificate.organization}
-              </p>
+              <p>{certificate.description}</p>
 
-              <p>
-                {certificate.description}
-              </p>
+              <p className="certificate-id">ID: {certificate.credentialId}</p>
 
               {certificate.link ? (
                 <a
                   href={certificate.link}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="certificate-link"
                 >
                   View certificate ↗
                 </a>
               ) : (
-                <span className="certificate-link">Certificate link coming soon</span>
+                <span className="certificate-link">
+                  Certificate link coming soon
+                </span>
               )}
-
             </div>
-
           </article>
         ))}
-
       </div>
 
+      <div className="badges-block">
+        <p className="eyebrow">SKILL & MILESTONE BADGES</p>
+        <div className="badges-grid">
+          {badges.map((badge) => (
+            <a
+              key={badge.title}
+              href={badge.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="badge-card"
+            >
+              <div className="certificate-icon" aria-hidden="true">
+                ★
+              </div>
+              <div className="certificate-content">
+                <div className="certificate-year">{badge.issuer}</div>
+                <h3>{badge.title}</h3>
+                <p>{badge.description}</p>
+                <span className="certificate-link">View badge ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

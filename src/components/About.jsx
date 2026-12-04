@@ -1,94 +1,107 @@
+import { coursework, education, profiles } from "../data/portfolio";
+
+const strengths = [
+  {
+    icon: "⚙",
+    title: "Backend development",
+    description:
+      "Designing REST APIs, database schemas, and service layers with Spring Boot, Spring Data JPA, and MySQL.",
+  },
+  {
+    icon: "▣",
+    title: "Android apps",
+    description:
+      "Building full-stack Java & XML Android apps integrated with Firebase Auth, Realtime DB, and Razorpay.",
+  },
+  {
+    icon: "🧩",
+    title: "DSA & problem solving",
+    description:
+      "1,179+ problems solved on CodeChef and 141+ on LeetCode with strong object-oriented fundamentals.",
+  },
+  {
+    icon: "☁",
+    title: "Cloud foundations",
+    description:
+      "Oracle Cloud Infrastructure certified in Foundations and AI Foundations, plus Google Cloud skill badge.",
+  },
+];
+
 function About() {
   return (
-    <section
-      className="section"
-      id="about"
-    >
-
+    <section className="section" id="about">
       <div className="section-heading">
-
-        <p className="eyebrow">
-          ABOUT
-        </p>
-
-        <h2>
-          Backend-minded, product-focused
-        </h2>
-
+        <p className="eyebrow">01 / ABOUT</p>
+        <h2>Backend-minded, product-focused</h2>
         <p>
-          I'm Swati Patil, a Computer Science student who works mostly in Java and Spring Boot, with MySQL
-          and Firebase behind it. I've built a full-stack
-          marketplace, a booking app, and a computer vision
-          project, and I keep my problem-solving sharp on
-          CodeChef and GeeksforGeeks.
+          Final-year B.Tech Computer Science and Engineering student with a
+          strong foundation in Java, data structures, algorithms, and OOP.
+          Experienced in building full-stack marketplaces, real-time booking
+          platforms, and computer vision applications end to end.
         </p>
-
       </div>
 
-      <div className="about-grid">
-
-        <div className="about-card">
-          <div className="card-icon">
-            ⚙
+      <div className="about-layout">
+        <div className="about-main">
+          <div className="about-grid">
+            {strengths.map((item) => (
+              <article className="about-card" key={item.title}>
+                <div className="card-icon" aria-hidden="true">
+                  {item.icon}
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
           </div>
 
-          <h3>
-            Backend development
-          </h3>
-
-          <p>
-            REST APIs with Spring Boot
-            and Spring Data JPA.
-          </p>
-        </div>
-
-        <div className="about-card">
-          <div className="card-icon">
-            ▣
+          <div className="coursework-box">
+            <div className="coursework-header">
+              <p className="skill-title">RELEVANT COURSEWORK</p>
+              <div className="about-profile-links">
+                <a
+                  href={profiles.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={profiles.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+            <div className="skill-tags">
+              {coursework.map((course) => (
+                <span className="skill-tag" key={course}>
+                  {course}
+                </span>
+              ))}
+            </div>
           </div>
-
-          <h3>
-            Android apps
-          </h3>
-
-          <p>
-            Java and XML apps with
-            Firebase and payments.
-          </p>
         </div>
 
-        <div className="about-card">
-          <div className="card-icon">
-            🧩
+        <aside className="education-panel" aria-label="Education timeline">
+          <p className="skill-title">EDUCATION</p>
+          <div className="timeline">
+            {education.map((item) => (
+              <article className="timeline-item" key={item.degree}>
+                <span className="timeline-marker" aria-hidden="true"></span>
+                <div className="timeline-body">
+                  <span className="timeline-period">{item.period}</span>
+                  <h3>{item.degree}</h3>
+                  <p>{item.institution}</p>
+                  <strong className="timeline-score">{item.score}</strong>
+                </div>
+              </article>
+            ))}
           </div>
-
-          <h3>
-            DSA and OOP
-          </h3>
-
-          <p>
-            1000+ problems solved on
-            CodeChef, 250+ on GfG.
-          </p>
-        </div>
-
-        <div className="about-card">
-          <div className="card-icon">
-            ☁
-          </div>
-
-          <h3>
-            Cloud basics
-          </h3>
-
-          <p>
-            Oracle Cloud certified in
-            foundations and AI.
-          </p>
-        </div>
-
+        </aside>
       </div>
-
     </section>
   );
 }
